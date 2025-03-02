@@ -1,0 +1,21 @@
+Importer ft_printf
+
+
+
+
+
+
+
+
+check_errors.c
+{
+    Lors du controle du fd < 0 voir le resultat avec perror
+    Si non mettre un ft_printf avec le message basique Could not Open sans les descriptions avances
+
+}
+
+Recap:
+On doit faire le map_check
+{
+    Donc initier etc...
+}
