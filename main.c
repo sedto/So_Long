@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 23:08:19 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/21 11:35:50 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/21 16:10:38 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,9 @@ void	init_node(t_map *node)
 	node->e_bfs = 0;
 }
 
-int main(int argc, char **argv);
+int main(int argc, char **argv)
 {
-    t_map   *node;
+	t_map   *node;
 
     node = NULL;
     arg_check(argc, argv);
@@ -39,4 +39,5 @@ int main(int argc, char **argv);
     init_node(node); // Reprendre depuis ici 
     node->file_path = argv[1];
     map_check(node);
+	return(0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   free.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/03 00:07:48 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/03 00:53:28 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/21 17:40:17 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void    free_element(t_map *node)
         return;
     if (node->map)
         free_map (node->map);
-    if (node->map_visited)
+    if (node->visited)
         free_map (node->visited);
     if (node->map_str)
         free (node->map_str);
