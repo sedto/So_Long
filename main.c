@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 23:08:19 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/03 00:53:36 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/21 11:35:50 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int main(int argc, char **argv);
     node = malloc(sizeof (t_map));
     if (!node)
         free_elements(node);
-    init_node(node);
+    init_node(node); // Reprendre depuis ici 
     node->file_path = argv[1];
     map_check(node);
 }
