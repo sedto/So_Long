@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   so_long.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 23:42:42 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/03 00:53:39 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/21 15:30:03 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <fcntl.h>
-# include "get_next_line.h"
-# include "ft_printf.h"
+# include "GNL/get_next_line.h"
+# include "printf/ft_printf.h"
 
 # define TILE_SIZE 32
 
