@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 15:50:10 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 16:22:47 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/22 22:18:20 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ void	render_end(t_data *var)
 {
 	mlx_clear_window(var->mlx, var->win);
 	mlx_string_put(var->mlx, var->win,
-		100, 100, 0x00346B31, "You have reached the exit!");
+		100, 100, 0x0027AE60, "You have reached the exit!");
 	mlx_string_put(var->mlx, var->win,
-		100, 140, 0x00734F26, "Press ESC to exit");
+		100, 140, 0x008B4513, "Press ESC to exit");
 }
