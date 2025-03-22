@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 15:50:10 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 22:18:20 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/22 22:32:52 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,11 +82,28 @@ void	render_map(t_data *var, t_map *node)
 /*
 renders the end screen when the player reaches the exit
 */
+/*
+renders the end screen when the player reaches the exit
+*/
+/* Affiche le message de fin de jeu quand le joueur atteint la sortie */
 void	render_end(t_data *var)
 {
+	int	win_width;
+	int	win_height;
+	int	text_x;
+	int	text_y;
+
+	win_width = var->node->width * TILE_SIZE;
+	win_height = var->node->height * TILE_SIZE;
+	text_x = win_width / 2 - 100;
+	text_y = win_height / 2 - 20;
+	if (text_x < 10)
+		text_x = 10;
+	if (text_y < 10)
+		text_y = 10;
 	mlx_clear_window(var->mlx, var->win);
 	mlx_string_put(var->mlx, var->win,
-		100, 100, 0x0027AE60, "You have reached the exit!");
+		text_x, text_y, 0x0027AE60, "You have reached the exit!");
 	mlx_string_put(var->mlx, var->win,
-		100, 140, 0x008B4513, "Press ESC to exit");
+		text_x, text_y + 40, 0x008B4513, "Press ESC to exit");
 }
