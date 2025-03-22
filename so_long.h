@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 23:42:42 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 10:39:25 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/22 15:22:35 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,6 +120,7 @@ void	check_collectibles(t_map *node, int c_total, t_pos *exit);
 void	render_map(t_data *var, t_map *node);
 void	render_xpm(t_data *var, char *path, int s_x, int s_y);
 void	render_end(t_data *var);
+void	render_xpm_to_image(t_data *var, char *path, int s_x, int s_y);
 
 /* draw.c */
 void	draw_player(t_data *var, int i, int j);
@@ -127,6 +128,11 @@ void	draw_collectible(t_data *var, int i, int j);
 void	draw_wall(t_data *var, int i, int j);
 void	draw_exit(t_data *var, int i, int j);
 void	draw_bg(t_data *var, int i, int j);
+void	draw_player_to_image(t_data *var, int i, int j);
+void	draw_collectible_to_image(t_data *var, int i, int j);
+void	draw_wall_to_image(t_data *var, int i, int j);
+void	draw_exit_to_image(t_data *var, int i, int j);
+void	draw_bg_to_image(t_data *var, int i, int j);
 
 /* movement.c */
 void	move_up(t_data *var);
