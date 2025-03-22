@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 15:50:10 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 22:32:52 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/22 23:02:46 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,12 +79,6 @@ void	render_map(t_data *var, t_map *node)
 	mlx_destroy_image(var->mlx, img.img_ptr);
 }
 
-/*
-renders the end screen when the player reaches the exit
-*/
-/*
-renders the end screen when the player reaches the exit
-*/
 /* Affiche le message de fin de jeu quand le joueur atteint la sortie */
 void	render_end(t_data *var)
 {

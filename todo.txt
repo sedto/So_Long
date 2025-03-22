@@ -1,4 +1,2 @@
-Voir concernant affichage quand la fenetre est petite laffichage deconne un peu.
-
 Mettre des commentaires a jours.
 Faire un resume du fonctionnement et approfndir celui ci voir les points etc.

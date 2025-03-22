@@ -6,7 +6,7 @@
 #    By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/22 10:00:00 by dibsejra          #+#    #+#              #
-#    Updated: 2025/03/22 22:23:48 by dibsejra         ###   ########.fr        #
+#    Updated: 2025/03/22 23:05:56 by dibsejra         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -41,6 +41,7 @@ SRCS        = main.c \
               render.c \
               draw.c \
               movement.c \
+              movement_utils.c \
               bfs.c \
               check_errors.c \
               map_utils.c \

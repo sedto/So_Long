@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 23:42:42 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 17:05:21 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/22 23:06:58 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -170,6 +170,13 @@ void	move_up(t_data *var);
 void	move_down(t_data *var);
 void	move_left(t_data *var);
 void	move_right(t_data *var);
+
+/* movement_utils.c */
+void	process_movement(t_data *var, int new_y, int new_x);
+void	process_exit(t_data *var, int new_y, int new_x);
+void	update_player_position(t_data *var, int new_y, int new_x);
+void	collect_item(t_data *var, int new_y, int new_x);
+void	move_to_empty(t_data *var, int new_y, int new_x);
 
 /* check_errors.c */
 void	arg_check(int argc, char **argv);
