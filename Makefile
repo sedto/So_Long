@@ -6,7 +6,7 @@
 #    By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/22 10:00:00 by dibsejra          #+#    #+#              #
-#    Updated: 2025/03/22 10:40:22 by dibsejra         ###   ########.fr        #
+#    Updated: 2025/03/22 16:56:20 by dibsejra         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -34,7 +34,15 @@ SRCS = main.c \
        check_errors.c \
        map_utils.c \
        free.c \
-       ft_utils.c
+       ft_utils.c \
+       render_map.c \
+       render_xpm.c \
+       render_xpm_to_image.c \
+       draw_image.c \
+       bfs_utils.c \
+       check_errors_utils.c \
+       map_utils_init.c \
+       map_utils_extra.c
 
 # Fichiers objets
 OBJS = $(SRCS:.c=.o)

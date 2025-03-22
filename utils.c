@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 17:41:36 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 15:40:24 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/22 16:25:04 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 /*
 * Calcule la taille d'un tableau de chaînes de caractères
+
 * en comptant le nombre d'éléments jusqu'à NULL
 */
 int	array_size(char **array)
@@ -50,7 +51,8 @@ int	valid_char(t_map *node, char c)
 		return (1);
 	else
 	{
-		ft_printf("Error\nCaractère invalide dans la carte: '%c'. Seuls 0, 1, C, E et P sont autorisés\n", c);
+		ft_printf("Error\nCaractère invalide dans la carte: '%c'.", c);
+		ft_printf(" Seuls 0, 1, C, E et P sont autorisés\n");
 		free_elements(node);
 	}
 	return (0);

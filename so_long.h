@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 23:42:42 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 15:22:35 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/22 17:05:21 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@
 #  define BUFFER_SIZE 1024
 # endif
 
-/* Ne pas inclure GNL ici, nous allons juste déclarer les fonctions dont on a besoin */
+/* Ne pas inclure GNL ici, nous allons juste déclarer les fonctions */
 char	*get_next_line(int fd);
 
 # define TILE_SIZE 32
@@ -52,6 +52,19 @@ typedef struct s_pos
 	int	y;
 	int	x;
 }	t_pos;
+
+//Définition de la structure pour les données d'image
+typedef struct s_img_data
+{
+	void	*img_ptr;
+	char	*addr;
+	int		bpp;
+	int		size_line;
+	int		endian;
+}	t_img_data;
+
+/* Alias pour t_img_data */
+typedef t_img_data	t_xpm;
 
 //Définition de la structure pour toutes les données liées à la carte
 typedef struct s_map
@@ -98,6 +111,13 @@ typedef struct s_data
 	int		bg_endian;
 }	t_data;
 
+/* Structure pour la file BFS */
+typedef struct s_queue
+{
+	int	y;
+	int	x;
+}	t_queue;
+
 /* Prototypes des fonctions */
 
 /* main.c */
@@ -117,9 +137,18 @@ int		init_game(t_map *node);
 
 /* render.c */
 void	check_collectibles(t_map *node, int c_total, t_pos *exit);
+void	prepare_render_image(t_data *var, t_map *node, t_img_data *img,
+			t_img_data *orig);
+
+/* render_map.c */
 void	render_map(t_data *var, t_map *node);
-void	render_xpm(t_data *var, char *path, int s_x, int s_y);
 void	render_end(t_data *var);
+
+/* render_xpm.c */
+void	render_xpm(t_data *var, char *path, int s_x, int s_y);
+t_xpm	init_xpm_image(t_data *var, char *path);
+
+/* render_xpm_to_image.c */
 void	render_xpm_to_image(t_data *var, char *path, int s_x, int s_y);
 
 /* draw.c */
@@ -128,6 +157,8 @@ void	draw_collectible(t_data *var, int i, int j);
 void	draw_wall(t_data *var, int i, int j);
 void	draw_exit(t_data *var, int i, int j);
 void	draw_bg(t_data *var, int i, int j);
+
+/* draw_image.c */
 void	draw_player_to_image(t_data *var, int i, int j);
 void	draw_collectible_to_image(t_data *var, int i, int j);
 void	draw_wall_to_image(t_data *var, int i, int j);
@@ -140,25 +171,33 @@ void	move_down(t_data *var);
 void	move_left(t_data *var);
 void	move_right(t_data *var);
 
-/* bfs.c */
-void	bfs(char **visited, t_map *node, t_pos start);
-int		valid_pos(int row, int column, t_map *node, char **map_copy);
-
 /* check_errors.c */
 void	arg_check(int argc, char **argv);
 void	line_len_check(t_map *node);
 void	char_check(t_map *node);
+
+/* check_errors_utils.c */
 void	check_pec(t_map *node);
 void	check_borders(t_map *node, int map_height, int map_width);
 
 /* map_utils.c */
 void	map_check(t_map *node);
+
+/* map_utils_init.c */
 void	init_map(t_map *node);
+
+/* map_utils_extra.c */
 int		count_lines(int *fd, char *map_path);
 void	find_start(char **map, t_map *node);
 
 /* free.c */
 void	free_elements(t_map *node);
 void	free_map(char **map);
+
+/* bfs.c et bfs_utils.c */
+void	bfs(char **visited, t_map *node, t_pos start);
+int		valid_pos(int row, int column, t_map *node, char **map_copy);
+void	set_direction(int *data, int dir);
+void	check_neighbor(t_map *n, char **v, t_queue *q, int *data);
 
 #endif
