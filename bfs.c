@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   bfs.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 18:04:36 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/21 18:09:58 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/22 10:31:06 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-include "so_long.h"
+#include "so_long.h"
 
 /*
 searches all accessible paths from the player start position

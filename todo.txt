@@ -2,3 +2,8 @@ Fichiers A a Checker les fonctions
  Ensuite gerer les touches dans le .h les attribuer
  Et voir une compilation avec le makefile
  Puis check pour les plusieurs sprites de so_long.
+
+
+ NORMINETTE A FAIRE SUR LES Fichiers
+ TROUVER OU on a la gestion de plusieurs frame et modifier la fonction.
+ MOdifier le fond de fin de partie.

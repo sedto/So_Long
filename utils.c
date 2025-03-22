@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 17:41:36 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/21 17:42:05 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/22 10:39:05 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ int	ft_mystrlen(char *str)
 		len++;
 	return (len);
 }
-
 
 int	valid_char(t_map *node, char c)
 {

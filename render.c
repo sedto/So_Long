@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 17:44:41 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/21 17:44:43 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/22 11:54:34 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ void	render_end(t_data *var)
 {
 	mlx_clear_window(var->mlx, var->win);
 	mlx_string_put(var->mlx, var->win,
-		100, 100, 0x00FF0000, "You have reached the exit!");
+		100, 100, 0x00346B31, "Nice wark all done!");
 	mlx_string_put(var->mlx, var->win,
-		100, 140, 0x00FF0000, "Press ESC to exit");
+		100, 140, 0x00734F26, "Press ESC to exit");
 }

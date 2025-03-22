@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/29 14:54:02 by dibsejra          #+#    #+#             */
-/*   Updated: 2024/11/22 17:38:46 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/22 10:37:27 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define GET_NEXT_LINE_H
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 10 
+#  define BUFFER_SIZE 1024
 # endif
 
 # include <fcntl.h>
