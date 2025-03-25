@@ -3,16 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   movement.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 17:45:28 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 23:05:19 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 17:27:06 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-/* Déplace le joueur vers le haut si possible */
+/*
+* Moves the player upward if possible
+*/
 void	move_up(t_data *var)
 {
 	int	y;
@@ -30,7 +32,9 @@ void	move_up(t_data *var)
 		process_movement(var, new_y, x);
 }
 
-/* Déplace le joueur vers le bas si possible */
+/*
+* Moves the player downward if possible
+*/
 void	move_down(t_data *var)
 {
 	int	y;
@@ -48,7 +52,9 @@ void	move_down(t_data *var)
 		process_movement(var, new_y, x);
 }
 
-/* Déplace le joueur vers la gauche si possible */
+/*
+* Moves the player to the left if possible
+*/
 void	move_left(t_data *var)
 {
 	int	y;
@@ -66,7 +72,9 @@ void	move_left(t_data *var)
 		process_movement(var, y, new_x);
 }
 
-/* Déplace le joueur vers la droite si possible */
+/*
+* Moves the player to the right if possible
+*/
 void	move_right(t_data *var)
 {
 	int	y;

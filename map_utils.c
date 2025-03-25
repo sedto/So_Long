@@ -3,20 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   map_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/03 00:53:44 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 16:12:22 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 17:25:24 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
 /*
-* Vérifie si la carte est valide en effectuant plusieurs vérifications :
-* - La carte est rectangulaire
-* - Il y a un joueur, une sortie et au moins un collectible
-* - Les bords de la carte sont fermés (entourés de murs)
+* Verifies if the map is valid by performing several checks:
+* - The map is rectangular
+* - There is one player, one exit, and at least one collectible
+* - The map borders are closed (surrounded by walls)
+* - All collectibles and the exit are reachable from the starting position
 */
 void	map_check(t_map *node)
 {
@@ -29,8 +30,8 @@ void	map_check(t_map *node)
 	bfs(node->visited, node, (*node->start));
 	if (node->c_total != node->c_bfs || node->e_total != node->e_bfs)
 	{
-		ft_printf("Error\nChemin impossible vers tous les collectibles");
-		ft_printf(" ou la sortie\n");
+		ft_printf("Error\nImpossible path to all collectibles");
+		ft_printf(" or exit\n");
 		free_elements(node);
 	}
 	node->map[node->exit->y][node->exit->x] = 'E';

@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   map_utils_extra.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 15:50:10 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 16:13:52 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 17:26:19 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
 /*
-* Compte le nombre de lignes dans un fichier
+* Counts the number of lines in a file
 */
 int	count_lines(int *fd, char *map_path)
 {
@@ -43,7 +43,7 @@ int	count_lines(int *fd, char *map_path)
 }
 
 /*
-* Vérifie la position du joueur dans une ligne de la carte
+* Checks the player's position in a line of the map
 */
 static void	check_player_in_line(char *line, int y, t_pos *start)
 {
@@ -62,7 +62,7 @@ static void	check_player_in_line(char *line, int y, t_pos *start)
 }
 
 /*
-* Trouve la position de départ du joueur sur la carte
+* Finds the player's starting position on the map
 */
 void	find_start(char **map, t_map *node)
 {
@@ -72,7 +72,7 @@ void	find_start(char **map, t_map *node)
 	start = malloc(sizeof(t_pos));
 	if (!start)
 	{
-		ft_printf("Error\nÉchec d'allocation mémoire\n");
+		ft_printf("Error\nMemory allocation failed\n");
 		free_elements(node);
 	}
 	i = 0;

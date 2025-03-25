@@ -6,17 +6,17 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 23:12:03 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/25 16:02:35 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 17:27:59 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
 /*
-* Vérifie que les arguments passés au programme sont valides :
-* - Il doit y avoir exactement un argument
-* - Le fichier doit être accessible
-* - Le fichier doit avoir l'extension .ber
+* Checks that the arguments passed to the program are valid:
+* - There must be exactly one argument
+* - The file must be accessible
+* - The file must have the .ber extension
 */
 void	arg_check(int argc, char **argv)
 {
@@ -40,14 +40,14 @@ void	arg_check(int argc, char **argv)
 		i++;
 	if (!argv[1][i])
 	{
-		ft_printf("Error\nFichier %s n'est pas un fichier .ber\n", argv[1]);
+		ft_printf("Error\nFile %s is not a .ber file\n", argv[1]);
 		exit(1);
 	}
 }
 
 /*
-* Vérifie que toutes les lignes de la carte ont la même longueur
-* pour s'assurer que la carte est rectangulaire
+* Verifies that all lines of the map have the same length
+* to ensure that the map is rectangular
 */
 void	line_len_check(t_map *node)
 {
@@ -64,16 +64,16 @@ void	line_len_check(t_map *node)
 			i++;
 		else
 		{
-			ft_printf("Error\nCarte non rectangulaire - toutes les lignes");
-			ft_printf(" doivent avoir la même longueur\n");
+			ft_printf("Error\nNon-rectangular map - all lines");
+			ft_printf(" must have the same length\n");
 			free_elements(node);
 		}
 	}
 }
 
 /*
-* Compte les éléments P, E, C dans la ligne courante
-* Pour l'exit (E), ne stocke que la première occurence
+* Counts the P, E, C elements in the current line
+* For the exit (E), only stores the first occurrence
 */
 static void	count_elements(t_map *node, int i, int j)
 {
@@ -90,8 +90,8 @@ static void	count_elements(t_map *node, int i, int j)
 }
 
 /*
-* Vérifie la carte pour les caractères valides
-* et compte le nombre de P, E et C
+* Checks the map for valid characters
+* and counts the number of P, E, and C
 */
 void	char_check(t_map *node)
 {

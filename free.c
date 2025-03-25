@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   free.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/03 00:07:48 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 16:10:29 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 17:25:11 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
 /*
-* Libère toutes les ressources allouées dans la structure t_map
-* et quitte le programme
+* Frees all resources allocated in the t_map structure
+* and exits the program
 */
 void	free_elements(t_map *node)
 {
@@ -35,7 +35,7 @@ void	free_elements(t_map *node)
 }
 
 /*
-* Libère un tableau 2D de chaînes de caractères
+* Frees a 2D array of strings
 */
 void	free_map(char **map)
 {

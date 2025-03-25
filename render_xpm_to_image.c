@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   render_xpm_to_image.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 15:50:10 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 16:23:23 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 17:26:39 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
 /*
-Copie un pixel de l'image source vers l'image destination
+* Copies a pixel from the source image to the destination image
 */
 static void	copy_pixel(t_data *var, t_img_data *xpm, int pos[4])
 {
@@ -36,7 +36,7 @@ static void	copy_pixel(t_data *var, t_img_data *xpm, int pos[4])
 }
 
 /*
-Traite tous les pixels d'une image xpm
+* Processes all pixels of an xpm image
 */
 static void	process_xpm_pixels(t_data *var, t_img_data *xpm, int s_x, int s_y)
 {
@@ -66,7 +66,7 @@ static void	process_xpm_pixels(t_data *var, t_img_data *xpm, int s_x, int s_y)
 }
 
 /*
-Renders xpm images pixel by pixel to an image buffer (supporting transparency)
+* Renders xpm images pixel by pixel to an image buffer (supporting transparency)
 */
 void	render_xpm_to_image(t_data *var, char *path, int s_x, int s_y)
 {

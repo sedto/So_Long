@@ -6,14 +6,14 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 15:50:10 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/25 15:52:45 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 17:27:14 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
 /*
-Dessine les éléments de jeu à la position spécifiée
+* Draws game elements at the specified position
 */
 static void	draw_game_elements(t_data *var, t_map *node, int i, int j)
 {
@@ -30,7 +30,7 @@ static void	draw_game_elements(t_data *var, t_map *node, int i, int j)
 }
 
 /*
-Dessine tous les éléments de la carte
+* Draws all elements of the map
 */
 static void	draw_all_elements(t_data *var, t_map *node)
 {
@@ -51,7 +51,7 @@ static void	draw_all_elements(t_data *var, t_map *node)
 }
 
 /*
-Restaure les données d'image originales
+* Restores original image data
 */
 static void	restore_image_data(t_data *var, t_img_data *orig)
 {
@@ -63,8 +63,8 @@ static void	restore_image_data(t_data *var, t_img_data *orig)
 }
 
 /*
-iterates through the map and renders the game
-making sure to draw the background on all tiles other than walls
+* Iterates through the map and renders the game
+* making sure to draw the background on all tiles other than walls
 */
 void	render_map(t_data *var, t_map *node)
 {

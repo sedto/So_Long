@@ -6,12 +6,15 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 23:08:19 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/25 16:02:22 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 17:24:59 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
+/*
+* Initializes all fields of the t_map structure to NULL or 0
+*/
 void	init_node(t_map *node)
 {
 	node->file_path = NULL;
@@ -27,6 +30,10 @@ void	init_node(t_map *node)
 	node->e_bfs = 0;
 }
 
+/*
+* Main function: checks arguments, initializes the map,
+* verifies map validity, and starts the game
+*/
 int	main(int argc, char **argv)
 {
 	t_map	*node;

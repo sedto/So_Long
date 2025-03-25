@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 17:44:41 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 16:22:38 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 17:25:33 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
 /*
-checks if all collectibles in the game have been collected
-if yes, it changes the exit tile to 'E'
+* Checks if all collectibles in the game have been collected
+* If yes, it changes the exit tile to 'E'
 */
 void	check_collectibles(t_map *node, int c_total, t_pos *exit)
 {
@@ -25,7 +25,7 @@ void	check_collectibles(t_map *node, int c_total, t_pos *exit)
 }
 
 /*
-Prépare l'image pour le rendu de la carte
+* Prepares the image for map rendering
 */
 void	prepare_render_image(t_data *var, t_map *node, t_img_data *img,
 	t_img_data *orig)

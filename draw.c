@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   draw.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 18:04:10 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 16:09:14 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 17:27:42 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
 /*
-draws the player on the map in the correct position
-given by the coordinates i and j
+* Draws the player on the map at the correct position
+* given by the coordinates i and j
 */
 void	draw_player(t_data *var, int i, int j)
 {
@@ -22,8 +22,8 @@ void	draw_player(t_data *var, int i, int j)
 }
 
 /*
-draws the collectibles on the map in the correct position
-given by the coordinates i and j
+* Draws the collectibles on the map at the correct position
+* given by the coordinates i and j
 */
 void	draw_collectible(t_data *var, int i, int j)
 {
@@ -31,8 +31,8 @@ void	draw_collectible(t_data *var, int i, int j)
 }
 
 /*
-draws walls on the map in the correct position
-given by the coordinates i and j
+* Draws walls on the map at the correct position
+* given by the coordinates i and j
 */
 void	draw_wall(t_data *var, int i, int j)
 {
@@ -47,8 +47,8 @@ void	draw_wall(t_data *var, int i, int j)
 }
 
 /*
-draws the exit on the map in the correct position
-given by the coordinates i and j
+* Draws the exit on the map at the correct position
+* given by the coordinates i and j
 */
 void	draw_exit(t_data *var, int i, int j)
 {
@@ -63,8 +63,8 @@ void	draw_exit(t_data *var, int i, int j)
 }
 
 /*
-draws background tiles on the map in the correct position
-given by the coordinates i and j
+* Draws background tiles on the map at the correct position
+* given by the coordinates i and j
 */
 void	draw_bg(t_data *var, int i, int j)
 {

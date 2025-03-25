@@ -3,15 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   bfs.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 18:04:36 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 16:49:47 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 17:26:05 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
+/*
+* Adds a position to the queue
+*/
 static void	add_to_queue(t_queue *q, int *rear, int y, int x)
 {
 	q[*rear].y = y;
@@ -19,6 +22,9 @@ static void	add_to_queue(t_queue *q, int *rear, int y, int x)
 	(*rear)++;
 }
 
+/*
+* Checks the current position for collectibles or exit
+*/
 static void	check_curr_pos(t_map *node, int y, int x)
 {
 	if (node->map[y][x] == 'C')
@@ -27,6 +33,9 @@ static void	check_curr_pos(t_map *node, int y, int x)
 		node->e_bfs++;
 }
 
+/*
+* Processes all directions around the current position
+*/
 static void	process_all_dirs(t_map *n, char **v, t_queue *q, int *info)
 {
 	int	data[4];
@@ -44,6 +53,10 @@ static void	process_all_dirs(t_map *n, char **v, t_queue *q, int *info)
 	info[1] = data[1];
 }
 
+/*
+* Implements the breadth-first search algorithm to check if all collectibles 
+* and the exit are reachable from the starting position
+*/
 void	bfs(char **visited, t_map *node, t_pos start)
 {
 	t_queue	*queue;
@@ -52,7 +65,7 @@ void	bfs(char **visited, t_map *node, t_pos start)
 	queue = malloc(sizeof(t_queue) * (node->height * node->width));
 	if (!queue)
 	{
-		ft_printf("Error\nÉchec d'allocation mémoire pour BFS\n");
+		ft_printf("Error\nMemory allocation failed for BFS\n");
 		free_elements(node);
 		exit(1);
 	}

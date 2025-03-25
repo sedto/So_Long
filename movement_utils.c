@@ -6,20 +6,24 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 23:30:15 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/25 15:56:19 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 17:27:30 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-/* Met à jour les coordonnées du joueur */
+/*
+* Updates the player's coordinates
+*/
 void	update_player_position(t_data *var, int new_y, int new_x)
 {
 	var->node->player->y = new_y;
 	var->node->player->x = new_x;
 }
 
-/* Traite le cas où le joueur ramasse un collectible */
+/*
+* Handles the case where the player collects an item
+*/
 void	collect_item(t_data *var, int new_y, int new_x)
 {
 	var->node->map[new_y][new_x] = 'P';
@@ -27,14 +31,18 @@ void	collect_item(t_data *var, int new_y, int new_x)
 	var->node->c_total--;
 }
 
-/* Traite le déplacement vers une case vide */
+/*
+* Handles movement to an empty cell
+*/
 void	move_to_empty(t_data *var, int new_y, int new_x)
 {
 	var->node->map[new_y][new_x] = 'P';
 	update_player_position(var, new_y, new_x);
 }
 
-/* Traite le déplacement après vérification de validité */
+/*
+* Processes movement after validity check
+*/
 void	process_movement(t_data *var, int new_y, int new_x)
 {
 	int	y;
@@ -51,7 +59,9 @@ void	process_movement(t_data *var, int new_y, int new_x)
 	render_map(var, var->node);
 }
 
-/* Traite le cas où le joueur atteint la sortie */
+/*
+* Handles the case where the player reaches the exit
+*/
 void	process_exit(t_data *var, int new_y, int new_x)
 {
 	int	y;
@@ -65,7 +75,7 @@ void	process_exit(t_data *var, int new_y, int new_x)
 	var->node->move_count++;
 	if (var->node->c_total == 0)
 	{
-		ft_printf("Félicitations! Vous avez terminé le niveau en %d coups.\n",
+		ft_printf("Congratulations! You completed the level in %d moves.\n",
 			var->node->move_count);
 		close_window(var);
 		exit(0);

@@ -3,15 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   bfs_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 18:04:36 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 16:49:58 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 17:25:44 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
+/*
+* Sets the direction offset for checking adjacent cells
+* 0: up, 1: down, 2: left, 3: right
+*/
 void	set_direction(int *data, int dir)
 {
 	if (dir == 0)
@@ -36,6 +40,10 @@ void	set_direction(int *data, int dir)
 	}
 }
 
+/*
+* Checks if a neighboring cell is valid to visit
+* and adds it to the queue if it is
+*/
 void	check_neighbor(t_map *n, char **v, t_queue *q, int *data)
 {
 	int	cy;
@@ -59,6 +67,10 @@ void	check_neighbor(t_map *n, char **v, t_queue *q, int *data)
 	}
 }
 
+/*
+* Checks if a position is valid to move to
+* based on its coordinates and content
+*/
 int	valid_pos(int row, int column, t_map *node, char **map_copy)
 {
 	int		valid;

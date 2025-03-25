@@ -6,14 +6,14 @@
 /*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 17:46:10 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/21 18:09:59 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 17:27:51 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
 /*
-closes the game window and frees all allocated memory
+* Closes the game window and frees all allocated memory
 */
 int	close_window(t_data *data)
 {
@@ -27,7 +27,7 @@ int	close_window(t_data *data)
 }
 
 /*
-key_hook function that handles player movement
+* Key hook function that handles player movement
 */
 int	key_hook(int keycode, t_data *var)
 {
@@ -57,7 +57,7 @@ int	key_hook(int keycode, t_data *var)
 }
 
 /*
-intializes all data in the t_data struct
+* Initializes all data in the t_data struct
 */
 void	init_data(t_data *var)
 {
@@ -71,7 +71,7 @@ void	init_data(t_data *var)
 }
 
 /*
-initializes the game window and renders the map in it's initial stage
+* Initializes the game window and renders the map in its initial stage
 */
 int	init_game(t_map *node)
 {

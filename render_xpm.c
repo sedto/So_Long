@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   render_xpm.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 15:50:10 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 16:22:56 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 17:26:28 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
 /*
-Initialise et charge l'image XPM
+* Initializes and loads the XPM image
 */
 t_img_data	init_xpm_image(t_data *var, char *path)
 {
@@ -35,8 +35,8 @@ t_img_data	init_xpm_image(t_data *var, char *path)
 }
 
 /*
-Renders xpm images pixel by pixel (ignoring transparent pixels)
-mlx_xpm_file_to_image & mlx_put_image_to_window had issues with transparency
+* Renders xpm images pixel by pixel (ignoring transparent pixels)
+* mlx_xpm_file_to_image & mlx_put_image_to_window had issues with transparency
 */
 void	render_xpm(t_data *var, char *path, int s_x, int s_y)
 {
