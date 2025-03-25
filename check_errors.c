@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_errors.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 23:12:03 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 16:07:59 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 16:02:35 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,7 @@ void	line_len_check(t_map *node)
 
 /*
 * Compte les éléments P, E, C dans la ligne courante
+* Pour l'exit (E), ne stocke que la première occurence
 */
 static void	count_elements(t_map *node, int i, int j)
 {
@@ -80,7 +81,8 @@ static void	count_elements(t_map *node, int i, int j)
 		node->p_total++;
 	else if (node->map[i][j] == 'E')
 	{
-		store_exit(node, i, j);
+		if (node->e_total == 0)
+			store_exit(node, i, j);
 		node->e_total++;
 	}
 	else if (node->map[i][j] == 'C')

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 23:08:19 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 11:43:10 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 16:02:22 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int	main(int argc, char **argv)
 	arg_check(argc, argv);
 	node = malloc(sizeof(t_map));
 	if (!node)
-		free_elements(node);
+		exit(1);
 	init_node(node);
 	node->file_path = argv[1];
 	map_check(node);

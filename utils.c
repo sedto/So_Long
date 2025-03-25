@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 17:41:36 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 16:25:04 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 16:21:20 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,11 +60,14 @@ int	valid_char(t_map *node, char c)
 
 /*
 * Stocke les coordonnées de la sortie dans la structure t_map
+* Libère toute sortie précédemment stockée pour éviter les fuites
 */
 void	store_exit(t_map *node, int i, int j)
 {
 	t_pos	*exit;
 
+	if (node->exit != NULL)
+		free(node->exit);
 	exit = malloc(sizeof(t_pos));
 	if (!exit)
 	{

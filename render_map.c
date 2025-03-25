@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_map.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 15:50:10 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 23:02:46 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 15:52:45 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,27 +77,4 @@ void	render_map(t_data *var, t_map *node)
 	mlx_put_image_to_window(var->mlx, var->win, img.img_ptr, 0, 0);
 	restore_image_data(var, &orig);
 	mlx_destroy_image(var->mlx, img.img_ptr);
-}
-
-/* Affiche le message de fin de jeu quand le joueur atteint la sortie */
-void	render_end(t_data *var)
-{
-	int	win_width;
-	int	win_height;
-	int	text_x;
-	int	text_y;
-
-	win_width = var->node->width * TILE_SIZE;
-	win_height = var->node->height * TILE_SIZE;
-	text_x = win_width / 2 - 100;
-	text_y = win_height / 2 - 20;
-	if (text_x < 10)
-		text_x = 10;
-	if (text_y < 10)
-		text_y = 10;
-	mlx_clear_window(var->mlx, var->win);
-	mlx_string_put(var->mlx, var->win,
-		text_x, text_y, 0x0027AE60, "You have reached the exit!");
-	mlx_string_put(var->mlx, var->win,
-		text_x, text_y + 40, 0x008B4513, "Press ESC to exit");
 }

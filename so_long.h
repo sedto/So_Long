@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   so_long.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 23:42:42 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 23:06:58 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 15:53:00 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -142,7 +142,6 @@ void	prepare_render_image(t_data *var, t_map *node, t_img_data *img,
 
 /* render_map.c */
 void	render_map(t_data *var, t_map *node);
-void	render_end(t_data *var);
 
 /* render_xpm.c */
 void	render_xpm(t_data *var, char *path, int s_x, int s_y);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   movement_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 23:30:15 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/22 23:05:35 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/25 15:56:19 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,9 +65,10 @@ void	process_exit(t_data *var, int new_y, int new_x)
 	var->node->move_count++;
 	if (var->node->c_total == 0)
 	{
-		render_map(var, var->node);
-		render_end(var);
-		return ;
+		ft_printf("Félicitations! Vous avez terminé le niveau en %d coups.\n",
+			var->node->move_count);
+		close_window(var);
+		exit(0);
 	}
 	render_map(var, var->node);
 }
