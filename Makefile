@@ -6,7 +6,7 @@
 #    By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/22 10:00:00 by dibsejra          #+#    #+#              #
-#    Updated: 2025/03/26 14:49:44 by dibsejra         ###   ########.fr        #
+#    Updated: 2025/03/26 15:52:37 by dibsejra         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -45,7 +45,6 @@ SRCS        = main.c \
               check_errors.c \
               map_utils.c \
               free.c \
-              render_map.c \
 			  sprites.c \
               bfs_utils.c \
               check_errors_utils.c \

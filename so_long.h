@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 23:09:19 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/26 15:33:41 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/26 16:02:55 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@
 #  define BUFFER_SIZE 1024
 # endif
 
-/* Ne pas inclure GNL ici, nous allons juste déclarer les fonctions */
+/* On inclut seulement gnl et pas le .h car ca pourrait faire un conflit avec notre Buffer_size */
 char	*get_next_line(int fd);
 
 # define TILE_SIZE 32
@@ -147,8 +147,6 @@ void	check_borders(t_map *node, int map_height, int map_width);
 
 /* Functions in render.c */
 void	check_collectibles(t_map *node, int c_total, t_pos *exit);
-
-/* Functions in render_map.c */
 void	render_map(t_data *var, t_map *node);
 
 /* Functions in sprites.c */
