@@ -6,7 +6,7 @@
 #    By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/22 10:00:00 by dibsejra          #+#    #+#              #
-#    Updated: 2025/03/22 23:05:56 by dibsejra         ###   ########.fr        #
+#    Updated: 2025/03/26 14:35:08 by dibsejra         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,7 +39,6 @@ SRCS        = main.c \
               utils.c \
               init.c \
               render.c \
-              draw.c \
               movement.c \
               movement_utils.c \
               bfs.c \
@@ -47,9 +46,7 @@ SRCS        = main.c \
               map_utils.c \
               free.c \
               render_map.c \
-              render_xpm.c \
-              render_xpm_to_image.c \
-              draw_image.c \
+			  sprites.c \
               bfs_utils.c \
               check_errors_utils.c \
               map_utils_init.c \

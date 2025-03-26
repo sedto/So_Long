@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 17:46:10 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/25 17:27:51 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/26 11:25:01 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@
 */
 int	close_window(t_data *data)
 {
+	if (data->sprites)
+		free_sprites(data);
 	if (data->win)
 		mlx_destroy_window(data->mlx, data->win);
 	mlx_destroy_display(data->mlx);
@@ -28,6 +30,7 @@ int	close_window(t_data *data)
 
 /*
 * Key hook function that handles player movement
+* Modified: Removed move count display since it's now in movement functions
 */
 int	key_hook(int keycode, t_data *var)
 {
@@ -36,22 +39,18 @@ int	key_hook(int keycode, t_data *var)
 	else if (keycode == W_KEY)
 	{
 		move_up(var);
-		ft_printf("move count: %d\n", var->node->move_count);
 	}
 	else if (keycode == A_KEY)
 	{
 		move_left(var);
-		ft_printf("move count: %d\n", var->node->move_count);
 	}
 	else if (keycode == S_KEY)
 	{
 		move_down(var);
-		ft_printf("move count: %d\n", var->node->move_count);
 	}
 	else if (keycode == D_KEY)
 	{
 		move_right(var);
-		ft_printf("move count: %d\n", var->node->move_count);
 	}
 	return (0);
 }
@@ -68,6 +67,7 @@ void	init_data(t_data *var)
 	var->exit_ptr = NULL;
 	var->bg_ptr = NULL;
 	var->node = NULL;
+	var->sprites = NULL;
 }
 
 /*
@@ -87,6 +87,8 @@ int	init_game(t_map *node)
 			node->height * 32, "Farming Simulator");
 	if (!var.win)
 		return (-1);
+	if (!load_sprites(&var))
+		return (close_window(&var), -1);
 	render_map(&var, node);
 	mlx_hook(var.win, 17, 0, close_window, &var);
 	mlx_key_hook(var.win, key_hook, &var);

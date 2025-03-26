@@ -3,20 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   so_long.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+        */
+/*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/03/02 23:42:42 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/25 15:53:00 by dibsejra         ###   ########.fr       */
+/*   Created: 2025/03/02 23:09:19 by dibsejra          #+#    #+#             */
+/*   Updated: 2025/03/26 14:26:37 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef SO_LONG_H
 # define SO_LONG_H
+
 # include "mlx/mlx.h"
-# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 # include <fcntl.h>
+# include <stdio.h>
+# include <string.h>
 # include "libft/libft.h"
 # include "printf/ft_printf.h"
 
@@ -40,8 +42,8 @@ char	*get_next_line(int fd);
 /* Chemins des images XPM */
 # define PLAYERPATH "./sprites/player.xpm"
 # define WALLPATH "./sprites/wall.xpm"
-# define EXITPATH "./sprites/exit.xpm"
 # define OBJPATH "./sprites/collectible.xpm"
+# define EXITPATH "./sprites/exit.xpm"
 # define BGPATH "./sprites/floor.xpm"
 
 /* Structures */
@@ -53,157 +55,130 @@ typedef struct s_pos
 	int	x;
 }	t_pos;
 
-//Définition de la structure pour les données d'image
-typedef struct s_img_data
-{
-	void	*img_ptr;
-	char	*addr;
-	int		bpp;
-	int		size_line;
-	int		endian;
-}	t_img_data;
-
-/* Alias pour t_img_data */
-typedef t_img_data	t_xpm;
-
-//Définition de la structure pour toutes les données liées à la carte
-typedef struct s_map
-{
-	char	*file_path;
-	char	*map_str;
-	char	**map;
-	char	**visited;
-	int		fd;
-	int		height;
-	int		width;
-	int		p_total;
-	int		e_total;
-	int		c_total;
-	int		c_bfs;
-	int		e_bfs;
-	int		move_count;
-	t_pos	*player;
-	t_pos	*start;
-	t_pos	*exit;
-}	t_map;
-
-//Définition de la structure pour mlx
-typedef struct s_data
-{
-	void	*mlx;
-	void	*win;
-	void	*img_ptr;
-	void	*wall_ptr;
-	void	*exit_ptr;
-	void	*bg_ptr;
-	t_map	*node;
-	int		width;
-	int		height;
-	int		bpp;
-	int		size_line;
-	int		endian;
-	int		pixel;
-	int		color;
-	char	*addr;
-	char	*bg_addr;
-	int		bg_bpp;
-	int		bg_size_line;
-	int		bg_endian;
-}	t_data;
-
-/* Structure pour la file BFS */
+//Définition de la structure pour la file BFS
 typedef struct s_queue
 {
 	int	y;
 	int	x;
 }	t_queue;
 
-/* Prototypes des fonctions */
+//Définition de la structure pour les sprites
+typedef struct s_sprites
+{
+	void	*player;
+	void	*wall;
+	void	*bg;
+	void	*collectible;
+	void	*exit;
+	int		img_width;
+	int		img_height;
+}	t_sprites;
 
-/* main.c */
-void	init_node(t_map *node);
+//Définition de la structure pour toutes les données liées à la carte
+typedef struct s_map
+{
+	char	*file_path;
+	int		fd;
+	char	*map_str;
+	char	**map;
+	char	**visited;
+	int		width;
+	int		height;
+	int		p_total;
+	int		e_total;
+	int		c_total;
+	int		e_bfs;
+	int		c_bfs;
+	int		move_count;
+	t_pos	*player;
+	t_pos	*exit;
+	t_pos	*start;
+}	t_map;
 
-/* utils.c */
-int		array_size(char **array);
-int		ft_mystrlen(char *str);
-int		valid_char(t_map *node, char c);
-void	store_exit(t_map *node, int i, int j);
+//Définition de la structure pour mlx
+typedef struct s_data
+{
+	void		*mlx;
+	void		*win;
+	void		*img_ptr;
+	void		*wall_ptr;
+	void		*exit_ptr;
+	void		*bg_ptr;
+	char		*addr;
+	int			bpp;
+	int			size_line;
+	int			endian;
+	t_map		*node;
+	t_sprites	*sprites;
+}	t_data;
 
-/* init.c */
+/* Functions in init.c */
 int		close_window(t_data *data);
 int		key_hook(int keycode, t_data *var);
 void	init_data(t_data *var);
 int		init_game(t_map *node);
 
-/* render.c */
-void	check_collectibles(t_map *node, int c_total, t_pos *exit);
-void	prepare_render_image(t_data *var, t_map *node, t_img_data *img,
-			t_img_data *orig);
+/* Functions in map_utils.c */
+void	map_check(t_map *node);
 
-/* render_map.c */
+/* Functions in map_utils_init.c */
+void	init_map(t_map *node);
+
+/* Functions in utils.c */
+int		array_size(char **array);
+int		ft_mystrlen(char *str);
+int		valid_char(t_map *node, char c);
+void	store_exit(t_map *node, int i, int j);
+
+/* Functions in check_errors.c */
+void	arg_check(int argc, char **argv);
+void	line_len_check(t_map *node);
+void	char_check(t_map *node);
+
+/* Functions in check_errors_utils.c */
+void	check_pec(t_map *node);
+void	check_borders(t_map *node, int map_height, int map_width);
+
+/* Functions in render.c */
+void	check_collectibles(t_map *node, int c_total, t_pos *exit);
+
+/* Functions in render_map.c */
 void	render_map(t_data *var, t_map *node);
 
-/* render_xpm.c */
-void	render_xpm(t_data *var, char *path, int s_x, int s_y);
-t_xpm	init_xpm_image(t_data *var, char *path);
+/* Functions in sprites.c */
+void	free_sprites(t_data *var);
+int		load_sprites(t_data *var);
 
-/* render_xpm_to_image.c */
-void	render_xpm_to_image(t_data *var, char *path, int s_x, int s_y);
-
-/* draw.c */
-void	draw_player(t_data *var, int i, int j);
-void	draw_collectible(t_data *var, int i, int j);
-void	draw_wall(t_data *var, int i, int j);
-void	draw_exit(t_data *var, int i, int j);
-void	draw_bg(t_data *var, int i, int j);
-
-/* draw_image.c */
-void	draw_player_to_image(t_data *var, int i, int j);
-void	draw_collectible_to_image(t_data *var, int i, int j);
-void	draw_wall_to_image(t_data *var, int i, int j);
-void	draw_exit_to_image(t_data *var, int i, int j);
-void	draw_bg_to_image(t_data *var, int i, int j);
-
-/* movement.c */
+/* Functions in movement.c */
+void	update_player_position(t_data *var, int new_y, int new_x);
 void	move_up(t_data *var);
 void	move_down(t_data *var);
 void	move_left(t_data *var);
 void	move_right(t_data *var);
 
-/* movement_utils.c */
-void	process_movement(t_data *var, int new_y, int new_x);
-void	process_exit(t_data *var, int new_y, int new_x);
-void	update_player_position(t_data *var, int new_y, int new_x);
+/* Functions in movement_utils.c */
 void	collect_item(t_data *var, int new_y, int new_x);
 void	move_to_empty(t_data *var, int new_y, int new_x);
+void	process_movement(t_data *var, int new_y, int new_x);
+void	process_exit(t_data *var, int new_y, int new_x);
 
-/* check_errors.c */
-void	arg_check(int argc, char **argv);
-void	line_len_check(t_map *node);
-void	char_check(t_map *node);
-
-/* check_errors_utils.c */
-void	check_pec(t_map *node);
-void	check_borders(t_map *node, int map_height, int map_width);
-
-/* map_utils.c */
-void	map_check(t_map *node);
-
-/* map_utils_init.c */
-void	init_map(t_map *node);
-
-/* map_utils_extra.c */
-int		count_lines(int *fd, char *map_path);
-void	find_start(char **map, t_map *node);
-
-/* free.c */
+/* Functions in free.c */
 void	free_elements(t_map *node);
 void	free_map(char **map);
 
-/* bfs.c et bfs_utils.c */
+/* Functions in main.c */
+void	init_node(t_map *node);
+
+/* Functions in map_utils_extra.c */
+int		count_lines(int *fd, char *map_path);
+void	find_start(char **map, t_map *node);
+
+/* Functions in bfs.c */
 void	bfs(char **visited, t_map *node, t_pos start);
-int		valid_pos(int row, int column, t_map *node, char **map_copy);
+
+/* Functions in bfs_utils.c */
 void	set_direction(int *data, int dir);
 void	check_neighbor(t_map *n, char **v, t_queue *q, int *data);
+int		valid_pos(int row, int column, t_map *node, char **map_copy);
 
 #endif

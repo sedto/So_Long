@@ -9,7 +9,7 @@ static char *mais[] = {
 "@ c #27AE60", /* tige verte */
 "# c #229954", /* détails tige */
 "$ c #196F3D", /* feuilles vert foncé */
-"% c #000000", /* bordure */
+"  c #8B4513", /* bordure */
 /* pixels */
 "                                ",
 "          %%%%%                 ",
