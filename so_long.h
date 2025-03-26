@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 23:09:19 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/26 14:26:37 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/26 15:33:41 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 # include <fcntl.h>
 # include <stdio.h>
 # include <string.h>
+# include <sys/time.h>
 # include "libft/libft.h"
 # include "printf/ft_printf.h"
 
@@ -38,6 +39,9 @@ char	*get_next_line(int fd);
 # define A_KEY 97
 # define S_KEY 115
 # define D_KEY 100
+
+/* Définition du temps minimum entre mouvements (en ms) */
+# define MIN_MOVE_INTERVAL 100
 
 /* Chemins des images XPM */
 # define PLAYERPATH "./sprites/player.xpm"
@@ -110,6 +114,8 @@ typedef struct s_data
 	int			endian;
 	t_map		*node;
 	t_sprites	*sprites;
+	int			processing_key;
+	long		last_move_time;
 }	t_data;
 
 /* Functions in init.c */

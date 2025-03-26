@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 17:45:28 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/26 11:27:21 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/26 15:34:21 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	update_player_position(t_data *var, int new_y, int new_x)
 
 /*
 * Moves the player upward if possible
-* Note: The render_map call has been removed to prevent flickering
+* Modified: Now directly processes movement without calling render_map
 */
 void	move_up(t_data *var)
 {
@@ -45,7 +45,7 @@ void	move_up(t_data *var)
 
 /*
 * Moves the player downward if possible
-* Note: The render_map call has been removed to prevent flickering
+* Modified: Now directly processes movement without calling render_map
 */
 void	move_down(t_data *var)
 {
@@ -67,7 +67,7 @@ void	move_down(t_data *var)
 
 /*
 * Moves the player to the left if possible
-* Note: The render_map call has been removed to prevent flickering
+* Modified: Now directly processes movement without calling render_map
 */
 void	move_left(t_data *var)
 {
@@ -89,7 +89,7 @@ void	move_left(t_data *var)
 
 /*
 * Moves the player to the right if possible
-* Note: The render_map call has been removed to prevent flickering
+* Modified: Now directly processes movement without calling render_map
 */
 void	move_right(t_data *var)
 {
