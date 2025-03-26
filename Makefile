@@ -6,7 +6,7 @@
 #    By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/22 10:00:00 by dibsejra          #+#    #+#              #
-#    Updated: 2025/03/26 14:35:08 by dibsejra         ###   ########.fr        #
+#    Updated: 2025/03/26 14:49:44 by dibsejra         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -52,24 +52,21 @@ SRCS        = main.c \
               map_utils_init.c \
               map_utils_extra.c
 
-# Fichiers GNL
-GNL_SRCS    = get_next_line.c get_next_line_utils.c
-
 # Fichiers headers
 HEADERS     = so_long.h
 
 # Fichiers objets
 OBJS        = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
-GNL_OBJS    = $(addprefix $(OBJ_DIR)/, $(GNL_SRCS:.c=.o))
 
 # Headers et bibliothèques
 INCLUDES    = -I. -I$(MLX_DIR) -I$(LIBFT_DIR) -I$(PRINTF_DIR) -I$(GNL_DIR)
-LIBS        = -L$(MLX_DIR) -lmlx -L$(LIBFT_DIR) -lft -L$(PRINTF_DIR) -lftprintf -lXext -lX11 -lm
+LIBS        = -L$(MLX_DIR) -lmlx -L$(LIBFT_DIR) -lft -L$(PRINTF_DIR) -lftprintf -L$(GNL_DIR) -lgnl -lXext -lX11 -lm
 
 # Bibliothèques statiques
 MLX_LIB     = $(MLX_DIR)/libmlx.a
 LIBFT_LIB   = $(LIBFT_DIR)/libft.a
 PRINTF_LIB  = $(PRINTF_DIR)/libftprintf.a
+GNL_LIB     = $(GNL_DIR)/libgnl.a
 
 # Règles
 all: $(NAME)
@@ -91,14 +88,18 @@ $(PRINTF_LIB):
 	@printf "$(BLUE)[Compilation de PRINTF...]$(RESET)\n"
 	@make -sC $(PRINTF_DIR)
 
+$(GNL_LIB):
+	@printf "$(BLUE)[Compilation de GNL...]$(RESET)\n"
+	@make -sC $(GNL_DIR)
+
 .PHONY: libs
-libs: $(MLX_LIB) $(LIBFT_LIB) $(PRINTF_LIB)
+libs: $(MLX_LIB) $(LIBFT_LIB) $(PRINTF_LIB) $(GNL_LIB)
 	@printf "$(GREEN)[Bibliothèques compilées avec succès]$(RESET)\n"
 
 # Utilisation d'un fichier témoin pour éviter la recompilation
-$(BUILD_FLAG): $(OBJS) $(GNL_OBJS) $(MLX_LIB) $(LIBFT_LIB) $(PRINTF_LIB)
+$(BUILD_FLAG): $(OBJS) $(MLX_LIB) $(LIBFT_LIB) $(PRINTF_LIB) $(GNL_LIB)
 	@printf "\n$(YELLOW)[Édition des liens...]$(RESET)\n"
-	@$(CC) $(CFLAGS) $(OBJS) $(GNL_OBJS) $(LIBS) -o $(NAME)
+	@$(CC) $(CFLAGS) $(OBJS) $(LIBS) -o $(NAME)
 	@printf "$(GREEN)[Programme $(NAME) créé avec succès]$(RESET)\n"
 	@touch $(BUILD_FLAG)
 
@@ -113,17 +114,13 @@ $(OBJ_DIR)/%.o: %.c $(HEADERS) | $(OBJ_DIR)
 	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 	@printf "\r$(GREEN)Compilation en cours : %-50s$(RESET)" "$<"
 
-# Règle pour les fichiers GNL
-$(OBJ_DIR)/%.o: $(GNL_DIR)/%.c | $(OBJ_DIR)
-	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
-	@printf "\r$(GREEN)Compilation en cours : %-50s$(RESET)" "$<"
-
 clean:
 	@printf "$(RED)[Suppression du dossier obj]$(RESET)\n"
 	@rm -rf $(OBJ_DIR)
 	@make -sC $(MLX_DIR) clean
 	@make -sC $(LIBFT_DIR) clean
 	@make -sC $(PRINTF_DIR) clean
+	@make -sC $(GNL_DIR) clean
 	@printf "$(RED)[Objets supprimés]$(RESET)\n"
 
 fclean: clean
@@ -131,6 +128,7 @@ fclean: clean
 	@rm -f $(NAME)
 	@make -sC $(LIBFT_DIR) fclean
 	@make -sC $(PRINTF_DIR) fclean
+	@make -sC $(GNL_DIR) fclean
 	@printf "$(RED)[Tout a été nettoyé]$(RESET)\n"
 
 re: fclean all
