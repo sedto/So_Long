@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 23:09:19 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/26 16:02:55 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/26 16:06:52 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@
 #  define BUFFER_SIZE 1024
 # endif
 
-/* On inclut seulement gnl et pas le .h car ca pourrait faire un conflit avec notre Buffer_size */
+/* On inclut seulement gnl et pas le .h conflit avec notre Buffer_size */
 char	*get_next_line(int fd);
 
 # define TILE_SIZE 32
