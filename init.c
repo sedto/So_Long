@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 17:46:10 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/26 15:33:06 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/27 10:32:34 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,26 +25,16 @@ int	close_window(t_data *data)
 	if (data->mlx)
 		free(data->mlx);
 	free_elements(data->node);
+	exit(0);
 	return (0);
 }
 
 /*
 * Key hook function that handles player movement
-* Modified: Added time check to prevent too rapid movement
+* Simplified version
 */
 int	key_hook(int keycode, t_data *var)
 {
-	struct timeval	time_now;
-	long			current_time;
-
-	if (var->processing_key)
-		return (0);
-	gettimeofday(&time_now, NULL);
-	current_time = (time_now.tv_sec * 1000) + (time_now.tv_usec / 1000);
-	if (current_time - var->last_move_time < MIN_MOVE_INTERVAL)
-		return (0);
-	var->processing_key = 1;
-	var->last_move_time = current_time;
 	if (keycode == ESC_KEY)
 		close_window(var);
 	else if (keycode == W_KEY)
@@ -55,7 +45,6 @@ int	key_hook(int keycode, t_data *var)
 		move_down(var);
 	else if (keycode == D_KEY)
 		move_right(var);
-	var->processing_key = 0;
 	return (0);
 }
 
@@ -73,7 +62,7 @@ void	init_data(t_data *var)
 	var->node = NULL;
 	var->sprites = NULL;
 	var->processing_key = 0;
-	var->last_move_time = 0;
+	var->move_counter = 0;
 }
 
 /*
@@ -96,8 +85,8 @@ int	init_game(t_map *node)
 	if (!load_sprites(&var))
 		return (close_window(&var), -1);
 	render_map(&var, node);
+	mlx_key_hook(var.win, key_hook, &var);
 	mlx_hook(var.win, 17, 0, close_window, &var);
-	mlx_hook(var.win, 2, 1L << 0, key_hook, &var);
 	mlx_loop(var.mlx);
 	return (0);
 }

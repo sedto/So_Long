@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 23:09:19 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/26 16:06:52 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/27 10:19:20 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,6 @@
 # include <unistd.h>
 # include <fcntl.h>
 # include <stdio.h>
-# include <string.h>
-# include <sys/time.h>
 # include "libft/libft.h"
 # include "printf/ft_printf.h"
 
@@ -40,8 +38,8 @@ char	*get_next_line(int fd);
 # define S_KEY 115
 # define D_KEY 100
 
-/* Définition du temps minimum entre mouvements (en ms) */
-# define MIN_MOVE_INTERVAL 100
+/* Définition du compteur pour limiter les mouvements */
+# define MOVEMENT_DELAY 10
 
 /* Chemins des images XPM */
 # define PLAYERPATH "./sprites/player.xpm"
@@ -115,12 +113,13 @@ typedef struct s_data
 	t_map		*node;
 	t_sprites	*sprites;
 	int			processing_key;
-	long		last_move_time;
+	int			move_counter;
 }	t_data;
 
 /* Functions in init.c */
 int		close_window(t_data *data);
 int		key_hook(int keycode, t_data *var);
+int		loop_hook(t_data *var);
 void	init_data(t_data *var);
 int		init_game(t_map *node);
 
