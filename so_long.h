@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/02 23:09:19 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/27 10:19:20 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/27 10:37:17 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,9 +37,6 @@ char	*get_next_line(int fd);
 # define A_KEY 97
 # define S_KEY 115
 # define D_KEY 100
-
-/* Définition du compteur pour limiter les mouvements */
-# define MOVEMENT_DELAY 10
 
 /* Chemins des images XPM */
 # define PLAYERPATH "./sprites/player.xpm"
@@ -113,7 +110,6 @@ typedef struct s_data
 	t_map		*node;
 	t_sprites	*sprites;
 	int			processing_key;
-	int			move_counter;
 }	t_data;
 
 /* Functions in init.c */

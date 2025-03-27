@@ -6,7 +6,7 @@
 /*   By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 17:46:10 by dibsejra          #+#    #+#             */
-/*   Updated: 2025/03/27 10:32:34 by dibsejra         ###   ########.fr       */
+/*   Updated: 2025/03/27 10:37:37 by dibsejra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,6 @@ void	init_data(t_data *var)
 	var->node = NULL;
 	var->sprites = NULL;
 	var->processing_key = 0;
-	var->move_counter = 0;
 }
 
 /*
