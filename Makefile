@@ -3,12 +3,13 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: dibsejra <dibsejra@student.42lausanne.c    +#+  +:+       +#+         #
+#    By: dibsejra <dibsejra@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2025/03/22 10:00:00 by dibsejra          #+#    #+#              #
-#    Updated: 2025/03/26 15:52:37 by dibsejra         ###   ########.fr        #
+#    Created: 2025/03/27 14:14:22 by dibsejra          #+#    #+#              #
+#    Updated: 2025/03/27 14:14:24 by dibsejra         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
+
 
 NAME        = so_long
 
@@ -25,7 +26,6 @@ PRINTF_DIR  = printf
 
 # Dossier pour les objets
 OBJ_DIR     = obj
-BUILD_FLAG  = $(OBJ_DIR)/.build_flag
 
 # Codes couleur
 GREEN       = \033[32m
@@ -45,7 +45,7 @@ SRCS        = main.c \
               check_errors.c \
               map_utils.c \
               free.c \
-			  sprites.c \
+              sprites.c \
               bfs_utils.c \
               check_errors_utils.c \
               map_utils_init.c \
@@ -55,7 +55,7 @@ SRCS        = main.c \
 HEADERS     = so_long.h
 
 # Fichiers objets
-OBJS        = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
+OBJS        = $(patsubst %.c,$(OBJ_DIR)/%.o,$(SRCS))
 
 # Headers et bibliothèques
 INCLUDES    = -I. -I$(MLX_DIR) -I$(LIBFT_DIR) -I$(PRINTF_DIR) -I$(GNL_DIR)
@@ -68,13 +68,13 @@ PRINTF_LIB  = $(PRINTF_DIR)/libftprintf.a
 GNL_LIB     = $(GNL_DIR)/libgnl.a
 
 # Règles
-all: $(NAME)
+all: $(OBJ_DIR) $(NAME)
 
 # Création du dossier obj
 $(OBJ_DIR):
 	@mkdir -p $(OBJ_DIR)
 
-# Compilation des bibliothèques
+# Bibliothèques avec vérification de dates
 $(MLX_LIB):
 	@printf "$(BLUE)[Compilation de MLX...]$(RESET)\n"
 	@make -sC $(MLX_DIR)
@@ -91,40 +91,28 @@ $(GNL_LIB):
 	@printf "$(BLUE)[Compilation de GNL...]$(RESET)\n"
 	@make -sC $(GNL_DIR)
 
-.PHONY: libs
-libs: $(MLX_LIB) $(LIBFT_LIB) $(PRINTF_LIB) $(GNL_LIB)
-	@printf "$(GREEN)[Bibliothèques compilées avec succès]$(RESET)\n"
-
-# Utilisation d'un fichier témoin pour éviter la recompilation
-$(BUILD_FLAG): $(OBJS) $(MLX_LIB) $(LIBFT_LIB) $(PRINTF_LIB) $(GNL_LIB)
-	@printf "\n$(YELLOW)[Édition des liens...]$(RESET)\n"
-	@$(CC) $(CFLAGS) $(OBJS) $(LIBS) -o $(NAME)
-	@printf "$(GREEN)[Programme $(NAME) créé avec succès]$(RESET)\n"
-	@touch $(BUILD_FLAG)
-
-# Compilation du programme principal
-$(NAME): $(OBJ_DIR) $(BUILD_FLAG)
-	@if [ -f $(NAME) ]; then \
-		printf "$(GREEN)[$(NAME) est déjà à jour]$(RESET)\n"; \
-	fi
-
-# Règle pour les fichiers sources normaux
+# Règle de compilation pour les objets
 $(OBJ_DIR)/%.o: %.c $(HEADERS) | $(OBJ_DIR)
 	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
-	@printf "\r$(GREEN)Compilation en cours : %-50s$(RESET)" "$<"
+	@printf "$(GREEN)Compilation: $<$(RESET)\n"
+
+# Compilation du programme principal
+$(NAME): $(OBJS) $(MLX_LIB) $(LIBFT_LIB) $(PRINTF_LIB) $(GNL_LIB)
+	@printf "$(YELLOW)[Édition des liens...]$(RESET)\n"
+	@$(CC) $(CFLAGS) $(OBJS) $(LIBS) -o $(NAME)
+	@printf "$(GREEN)[Programme $(NAME) créé avec succès]$(RESET)\n"
 
 clean:
-	@printf "$(RED)[Suppression du dossier obj]$(RESET)\n"
-	@rm -rf $(OBJ_DIR)
+	@printf "$(RED)[Suppression des objets]$(RESET)\n"
+	@$(RM) -r $(OBJ_DIR)
 	@make -sC $(MLX_DIR) clean
 	@make -sC $(LIBFT_DIR) clean
 	@make -sC $(PRINTF_DIR) clean
 	@make -sC $(GNL_DIR) clean
-	@printf "$(RED)[Objets supprimés]$(RESET)\n"
 
 fclean: clean
 	@printf "$(RED)[Suppression de $(NAME)]$(RESET)\n"
-	@rm -f $(NAME)
+	@$(RM) $(NAME)
 	@make -sC $(LIBFT_DIR) fclean
 	@make -sC $(PRINTF_DIR) fclean
 	@make -sC $(GNL_DIR) fclean
@@ -132,4 +120,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re libs
+.PHONY: all clean fclean re
