@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="Is the map winnable? A breadth-first search from P">
+<title>Is the map winnable? A breadth-first search from P</title>
+<defs><marker id="a475569" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/></marker><marker id="a15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#15803d"/></marker><marker id="a1d4ed8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d4ed8"/></marker><marker id="ab45309" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b45309"/></marker><marker id="ab91c1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b91c1c"/></marker></defs>
+<rect width="900" height="420" fill="#ffffff"/>
+<text x="450.0" y="32" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#111827" xml:space="preserve">Is the map winnable? A breadth-first search from P</text>
+<rect x="40" y="60" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="96" y="60" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="152" y="60" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="208" y="60" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="264" y="60" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="320" y="60" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="376" y="60" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="40" y="116" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="96" y="116" width="54" height="54" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="123" y="144" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" xml:space="preserve">P</text>
+<text x="123" y="162" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" xml:space="preserve">0</text>
+<rect x="152" y="116" width="54" height="54" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="179" y="144" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" xml:space="preserve"></text>
+<text x="179" y="162" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" xml:space="preserve">1</text>
+<rect x="208" y="116" width="54" height="54" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="235" y="144" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" xml:space="preserve">C</text>
+<text x="235" y="162" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" xml:space="preserve">2</text>
+<rect x="264" y="116" width="54" height="54" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="291" y="144" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" xml:space="preserve"></text>
+<text x="291" y="162" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" xml:space="preserve">3</text>
+<rect x="320" y="116" width="54" height="54" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="347" y="144" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" xml:space="preserve"></text>
+<text x="347" y="162" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" xml:space="preserve">4</text>
+<rect x="376" y="116" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="40" y="172" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="96" y="172" width="54" height="54" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="123" y="200" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" xml:space="preserve"></text>
+<text x="123" y="218" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" xml:space="preserve">1</text>
+<rect x="152" y="172" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="208" y="172" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="264" y="172" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="320" y="172" width="54" height="54" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="347" y="200" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" xml:space="preserve"></text>
+<text x="347" y="218" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" xml:space="preserve">5</text>
+<rect x="376" y="172" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="40" y="228" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="96" y="228" width="54" height="54" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="123" y="256" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" xml:space="preserve"></text>
+<text x="123" y="274" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" xml:space="preserve">2</text>
+<rect x="152" y="228" width="54" height="54" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="179" y="256" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" xml:space="preserve"></text>
+<text x="179" y="274" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" xml:space="preserve">3</text>
+<rect x="208" y="228" width="54" height="54" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="235" y="256" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" xml:space="preserve"></text>
+<text x="235" y="274" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" xml:space="preserve">4</text>
+<rect x="264" y="228" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="320" y="228" width="54" height="54" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="347" y="256" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" xml:space="preserve">C</text>
+<text x="347" y="274" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" xml:space="preserve">6</text>
+<rect x="376" y="228" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="40" y="284" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="96" y="284" width="54" height="54" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="123" y="312" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" xml:space="preserve">C</text>
+<text x="123" y="330" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" xml:space="preserve">3</text>
+<rect x="152" y="284" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="208" y="284" width="54" height="54" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="235" y="312" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" xml:space="preserve"></text>
+<text x="235" y="330" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" xml:space="preserve">5</text>
+<rect x="264" y="284" width="54" height="54" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="291" y="312" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" xml:space="preserve"></text>
+<text x="291" y="330" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" xml:space="preserve">6</text>
+<rect x="320" y="284" width="54" height="54" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+<text x="347" y="312" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" xml:space="preserve">E</text>
+<text x="347" y="330" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" xml:space="preserve">7</text>
+<rect x="376" y="284" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="40" y="340" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="96" y="340" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="152" y="340" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="208" y="340" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="264" y="340" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="320" y="340" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="376" y="340" width="54" height="54" rx="4" fill="#475569"/>
+<rect x="480" y="70" width="380" height="86" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="670.0" y="109.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" xml:space="preserve">1. Start at P</text>
+<text x="670.0" y="127.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827" xml:space="preserve">put it in a queue and mark it visited</text>
+<rect x="480" y="180" width="380" height="86" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="670.0" y="211.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" xml:space="preserve">2. Spread</text>
+<text x="670.0" y="229.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827" xml:space="preserve">take the next cell, add its free neighbours</text>
+<text x="670.0" y="246.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827" xml:space="preserve">(up, down, left, right)</text>
+<rect x="480" y="290" width="380" height="86" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="670.0" y="321.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" xml:space="preserve">3. Count</text>
+<text x="670.0" y="339.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827" xml:space="preserve">all C and the E reached? the map is accepted,</text>
+<text x="670.0" y="356.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827" xml:space="preserve">otherwise it is rejected with an error</text>
+<path d="M 670 156 L 670 178" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a475569)"/>
+<path d="M 670 266 L 670 288" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a475569)"/>
+<text x="236" y="410" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" xml:space="preserve">Small numbers = distance from P in steps</text>
+</svg>
